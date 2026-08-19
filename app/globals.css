@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Font families (self-hosted via @fontsource, imported in app/layout.tsx).
+     Tailwind's font-display / font-sans tokens read these variables. */
+  --font-display: "Oswald", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-charcoal font-sans antialiased;
+}
+
+/* Utility layer -------------------------------------------------------- */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Display headings: condensed, uppercase, western feel */
+  .heading {
+    @apply font-display uppercase tracking-wide;
+  }
+
+  .eyebrow {
+    @apply font-display uppercase tracking-[0.2em] text-rust-dark text-sm;
+  }
+
+  /* Buttons -------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm font-display
+      uppercase tracking-wide text-sm px-6 py-3 transition-colors duration-200
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-rust
+      focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  }
+  .btn-primary {
+    @apply btn bg-rust text-charcoal hover:bg-charcoal hover:text-cream;
+  }
+  .btn-secondary {
+    @apply btn bg-charcoal text-cream hover:bg-charcoal-700;
+  }
+  .btn-outline {
+    @apply btn border border-charcoal/30 bg-transparent text-charcoal
+      hover:bg-charcoal hover:text-cream;
+  }
+  .btn-ghost-light {
+    @apply btn border border-cream/40 bg-transparent text-cream
+      hover:bg-cream hover:text-charcoal;
+  }
+
+  .card {
+    @apply rounded-md bg-white shadow-card border border-charcoal/5 overflow-hidden;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
